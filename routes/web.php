@@ -16,3 +16,5 @@ Route::middleware(['auth', 'can:admin'])->group(function () {
     Route::resource('artists', ArtistController::class)->except('show');
     Route::resource('albums', AlbumController::class)->except('show');
 });
+
+Route::get('/songs/{song}', [SongController::class, 'show'])->whereNumber('song')->name('songs.show');

@@ -12,6 +12,7 @@ Website quản lý dữ liệu bài hát, nghệ sĩ và thống kê chỉ số 
 - Đăng ký tài khoản; phân quyền quản trị viên và người dùng thường.
 - Quản lý album; lưu thêm độ phổ biến, danceability, valence.
 - Tìm theo tên; lọc theo thể loại, album; sắp xếp tăng hoặc giảm dần; phân trang.
+- Trang chi tiết bài hát với biểu đồ radar và gợi ý bài tương tự.
 
 ## Công nghệ
 

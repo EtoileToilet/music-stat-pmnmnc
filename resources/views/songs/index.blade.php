@@ -19,7 +19,7 @@
 <div class="table-responsive"><table class="table table-striped">
     <tr><th>Tên</th><th>Nghệ sĩ</th><th>Album</th><th>Thể loại</th><th>Năm</th><th>BPM</th><th>Energy</th><th></th></tr>
     @forelse ($songs as $s)
-    <tr><td>{{ $s->title }}</td><td>{{ $s->artist->name }}</td><td>{{ $s->album?->title }}</td><td>{{ $s->genre }}</td><td>{{ $s->year }}</td><td>{{ $s->bpm }}</td><td>{{ $s->energy }}</td>
+    <tr><td><a href="{{ route('songs.show', $s) }}">{{ $s->title }}</a></td><td>{{ $s->artist->name }}</td><td>{{ $s->album?->title }}</td><td>{{ $s->genre }}</td><td>{{ $s->year }}</td><td>{{ $s->bpm }}</td><td>{{ $s->energy }}</td>
         <td class="text-nowrap">@can('admin')
             <a class="btn btn-sm btn-warning" href="{{ route('songs.edit', $s) }}">Sửa</a>
             <form class="d-inline" method="post" action="{{ route('songs.destroy', $s) }}" onsubmit="return confirm('Xóa bài này?')">@csrf @method('DELETE')<button class="btn btn-sm btn-danger">Xóa</button></form>

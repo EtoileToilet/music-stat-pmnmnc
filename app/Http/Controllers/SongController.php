@@ -18,6 +18,16 @@ class SongController extends Controller
         return view('songs.index', compact('songs', 'genres', 'albums'));
     }
 
+    public function show(Song $song)
+    {
+        // Bài tương tự: tổng độ chênh lệch 4 chỉ số càng nhỏ càng giống
+        $similar = Song::with('artist')->whereKeyNot($song->id)
+            ->orderByRaw('abs(bpm - ?) + abs(energy - ?) + abs(danceability - ?) + abs(valence - ?)',
+                [$song->bpm, $song->energy, $song->danceability, $song->valence])
+            ->limit(5)->get();
+        return view('songs.show', compact('song', 'similar'));
+    }
+
     public function create() { return $this->form(new Song); }
     public function edit(Song $song) { return $this->form($song); }
 

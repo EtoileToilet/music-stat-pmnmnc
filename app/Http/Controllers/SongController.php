@@ -8,12 +8,14 @@ class SongController extends Controller
     public function index(Request $r)
     {
         $sort = in_array($r->sort, ['title', 'year', 'bpm', 'energy']) ? $r->sort : 'title';
-        $songs = Song::with('artist')
+        $songs = Song::with('artist', 'album')
             ->when($r->q, fn ($query, $q) => $query->where('title', 'like', "%$q%"))
             ->when($r->genre, fn ($query, $g) => $query->where('genre', $g))
-            ->orderBy($sort)->paginate(15)->withQueryString();
+            ->when($r->album, fn ($query, $a) => $query->where('album_id', $a))
+            ->orderBy($sort, $r->dir === 'desc' ? 'desc' : 'asc')->paginate(15)->withQueryString();
         $genres = Song::distinct()->orderBy('genre')->pluck('genre');
-        return view('songs.index', compact('songs', 'genres'));
+        $albums = \App\Models\Album::with('artist')->orderBy('title')->get();
+        return view('songs.index', compact('songs', 'genres', 'albums'));
     }
 
     public function create() { return $this->form(new Song); }

@@ -11,6 +11,7 @@ Website quản lý dữ liệu bài hát, nghệ sĩ và thống kê chỉ số 
 - Nhập dữ liệu từ tệp CSV bằng lệnh Artisan.
 - Đăng ký tài khoản; phân quyền quản trị viên và người dùng thường.
 - Quản lý album; lưu thêm độ phổ biến, danceability, valence.
+- Tìm theo tên; lọc theo thể loại, album; sắp xếp tăng hoặc giảm dần; phân trang.
 
 ## Công nghệ
 

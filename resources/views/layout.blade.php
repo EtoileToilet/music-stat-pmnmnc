@@ -11,6 +11,7 @@
     <a class="nav-link text-white" href="{{ route('stats') }}">Thống kê</a>
     @can('admin')
         <a class="nav-link text-white" href="{{ route('artists.index') }}">Nghệ sĩ</a>
+        <a class="nav-link text-white" href="{{ route('albums.index') }}">Album</a>
     @endcan
     @auth
         <form class="ms-auto" method="post" action="{{ route('logout') }}">@csrf <button class="btn btn-sm btn-outline-light">Đăng xuất</button></form>

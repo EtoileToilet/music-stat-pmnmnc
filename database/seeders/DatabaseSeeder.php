@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
                     'artist_id' => $artist->id, 'title' => "Bài hát mẫu $a-$s",
                     'genre' => $genres[array_rand($genres)], 'year' => rand(2000, 2026),
                     'bpm' => rand(60, 180), 'energy' => rand(10, 100),
+                    'popularity' => rand(0, 100), 'danceability' => rand(20, 95), 'valence' => rand(10, 95),
                 ]);
             }
         }

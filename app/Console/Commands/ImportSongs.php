@@ -20,7 +20,7 @@ class ImportSongs extends Command
 
         $f = fopen($path, 'r');
         $header = fgetcsv($f, escape: '');
-        $need = ['track_name', 'track_artist', 'track_album_release_date', 'playlist_genre', 'energy', 'tempo'];
+        $need = ['track_name', 'track_artist', 'track_album_release_date', 'playlist_genre', 'energy', 'tempo', 'track_album_name', 'track_popularity', 'danceability', 'valence'];
         if ($missing = array_diff($need, $header)) {
             $this->error('File thiếu cột: ' . implode(', ', $missing));
             return self::FAILURE;
@@ -39,6 +39,8 @@ class ImportSongs extends Command
             Artist::query()->delete(); // xóa dữ liệu cũ (bài hát bị xóa theo)
             foreach (array_slice($rows, 0, (int) $this->option('limit')) as $r) {
                 $artist = Artist::firstOrCreate(['name' => $r['track_artist']]);
+                $year = (int) substr($r['track_album_release_date'], 0, 4);
+                $album = \App\Models\Album::firstOrCreate(['artist_id' => $artist->id, 'title' => $r['track_album_name']], ['year' => $year]);
                 Song::firstOrCreate(
                     ['artist_id' => $artist->id, 'title' => $r['track_name']],
                     [
@@ -46,6 +48,10 @@ class ImportSongs extends Command
                         'year' => (int) substr($r['track_album_release_date'], 0, 4),
                         'bpm' => (int) round($r['tempo']),
                         'energy' => (int) round($r['energy'] * 100),
+                        'album_id' => $album->id,
+                        'popularity' => (int) $r['track_popularity'],
+                        'danceability' => (int) round($r['danceability'] * 100),
+                        'valence' => (int) round($r['valence'] * 100),
                     ]
                 );
             }

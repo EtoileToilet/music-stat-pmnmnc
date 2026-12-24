@@ -1,5 +1,5 @@
 <?php
-use App\Http\Controllers\{ArtistController, AuthController, SongController};
+use App\Http\Controllers\{AlbumController, ArtistController, AuthController, SongController};
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SongController::class, 'index'])->name('songs.index');
@@ -14,4 +14,5 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::middleware(['auth', 'can:admin'])->group(function () {
     Route::resource('songs', SongController::class)->except('index', 'show');
     Route::resource('artists', ArtistController::class)->except('show');
+    Route::resource('albums', AlbumController::class)->except('show');
 });

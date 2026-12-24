@@ -1,0 +1,32 @@
+# Thư viện cài bằng Composer / npm
+/vendor/
+/node_modules/
+
+# Cấu hình và khóa bí mật
+.env
+.env.backup
+.env.production
+/auth.json
+/storage/*.key
+
+# File sinh ra khi chạy hoặc build
+/public/build
+/public/hot
+/public/storage
+/storage/logs/*.log
+/storage/pail
+.phpunit.result.cache
+/.phpunit.cache
+
+# Cơ sở dữ liệu và dữ liệu tải về
+/database/*.sqlite
+/database/*.sqlite-journal
+/spotify_songs.csv
+
+# Trình soạn thảo và hệ điều hành
+/.idea/
+/.vscode/
+/.fleet/
+/.zed/
+.DS_Store
+Thumbs.db

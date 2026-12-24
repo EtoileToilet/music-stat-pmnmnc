@@ -9,11 +9,14 @@
 <nav class="navbar bg-dark" data-bs-theme="dark"><div class="container justify-content-start gap-3">
     <a class="navbar-brand" href="/">Music Stats</a>
     <a class="nav-link text-white" href="{{ route('stats') }}">Thống kê</a>
-    @auth
+    @can('admin')
         <a class="nav-link text-white" href="{{ route('artists.index') }}">Nghệ sĩ</a>
+    @endcan
+    @auth
         <form class="ms-auto" method="post" action="{{ route('logout') }}">@csrf <button class="btn btn-sm btn-outline-light">Đăng xuất</button></form>
     @else
         <a class="nav-link text-white ms-auto" href="{{ route('login') }}">Đăng nhập</a>
+        <a class="nav-link text-white" href="{{ route('register') }}">Đăng ký</a>
     @endauth
 </div></nav>
 <main class="container py-4">

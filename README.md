@@ -12,7 +12,7 @@ Website quản lý dữ liệu bài hát, nghệ sĩ và thống kê chỉ số 
 
 ## Công nghệ
 
-- PHP 8.3 trở lên, Laravel
+- PHP 8.4.1 trở lên, Laravel
 - SQLite
 - Blade, Bootstrap 5, Chart.js (tải từ CDN, cần kết nối mạng)
 
@@ -70,3 +70,7 @@ Nguồn: Spotify API (thu thập bằng gói spotifyr), phát hành qua TidyTues
 ## Tác giả
 
 Vũ Quốc Hùng, 0013068, 68PM1
+
+## Giấy phép
+
+Phát hành theo giấy phép MIT, xem tệp LICENSE.

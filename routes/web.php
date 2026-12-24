@@ -7,8 +7,11 @@ Route::get('/stats', [SongController::class, 'stats'])->name('stats');
 Route::view('/login', 'login')->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 
-Route::middleware('auth')->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::view('/register', 'register')->name('register');
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::middleware(['auth', 'can:admin'])->group(function () {
     Route::resource('songs', SongController::class)->except('index', 'show');
     Route::resource('artists', ArtistController::class)->except('show');
 });

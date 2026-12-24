@@ -8,7 +8,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create(['name' => 'Admin', 'email' => 'admin@example.com', 'password' => Hash::make('password')]);
+        User::forceCreate(['is_admin' => true, 'name' => 'Admin', 'email' => 'admin@example.com', 'password' => Hash::make('password')]);
 
         // Dữ liệu giả để demo
         $genres = ['Pop', 'Rock', 'Ballad', 'EDM', 'Hip hop'];

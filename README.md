@@ -21,7 +21,7 @@ Website quản lý dữ liệu bài hát, nghệ sĩ và thống kê chỉ số 
 Yêu cầu đã cài PHP và Composer.
 
 ```bash
-git clone <địa-chỉ-repository>
+git clone https://github.com/EtoileToilet/music-stat-pmnmnc
 cd music-stats
 composer install
 cp .env.example .env

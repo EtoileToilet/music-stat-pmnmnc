@@ -28,6 +28,13 @@ class SongController extends Controller
         return view('songs.show', compact('song', 'similar'));
     }
 
+    public function compare(Request $r)
+    {
+        $songs = Song::with('artist')->orderBy('title')->get();
+        $picked = collect([$r->a, $r->b])->map(fn ($id) => $songs->firstWhere('id', (int) $id))->filter()->values();
+        return view('compare', compact('songs', 'picked'));
+    }
+
     public function create() { return $this->form(new Song); }
     public function edit(Song $song) { return $this->form($song); }
 

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [SongController::class, 'index'])->name('songs.index');
 Route::get('/stats', [SongController::class, 'stats'])->name('stats');
+Route::get('/compare', [SongController::class, 'compare'])->name('compare');
 Route::view('/login', 'login')->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 

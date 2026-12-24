@@ -9,6 +9,7 @@
 <nav class="navbar bg-dark" data-bs-theme="dark"><div class="container justify-content-start gap-3">
     <a class="navbar-brand" href="/">Music Stats</a>
     <a class="nav-link text-white" href="{{ route('stats') }}">Thống kê</a>
+    <a class="nav-link text-white" href="{{ route('compare') }}">So sánh</a>
     @can('admin')
         <a class="nav-link text-white" href="{{ route('artists.index') }}">Nghệ sĩ</a>
         <a class="nav-link text-white" href="{{ route('albums.index') }}">Album</a>

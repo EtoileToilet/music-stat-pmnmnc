@@ -13,6 +13,7 @@ Website quản lý dữ liệu bài hát, nghệ sĩ và thống kê chỉ số 
 - Quản lý album; lưu thêm độ phổ biến, danceability, valence.
 - Tìm theo tên; lọc theo thể loại, album; sắp xếp tăng hoặc giảm dần; phân trang.
 - Trang chi tiết bài hát với biểu đồ radar và gợi ý bài tương tự.
+- So sánh chỉ số của hai bài hát trên biểu đồ radar.
 
 ## Công nghệ
 

@@ -1,58 +1,72 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Music Stats
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website quản lý dữ liệu bài hát, nghệ sĩ và thống kê chỉ số âm nhạc, xây dựng bằng Laravel. Đồ án môn Phần mềm nguồn mở nâng cao.
 
-## About Laravel
+## Chức năng
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Xem danh sách bài hát, tìm theo tên, lọc theo thể loại.
+- Sắp xếp theo tên, năm, BPM, energy; phân trang.
+- Thống kê số bài và BPM trung bình theo thể loại.
+- Đăng nhập quản trị; thêm, sửa, xóa bài hát và nghệ sĩ.
+- Nhập dữ liệu từ tệp CSV bằng lệnh Artisan.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Công nghệ
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3 trở lên, Laravel
+- SQLite
+- Blade, Bootstrap 5, Chart.js (tải từ CDN, cần kết nối mạng)
 
-## Learning Laravel
+## Cài đặt
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Yêu cầu đã cài PHP và Composer.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <địa-chỉ-repository>
+cd music-stats
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Trên Windows (Command Prompt), dùng `copy` thay cho `cp`. Nếu được hỏi có tạo tệp SQLite không, chọn đồng ý.
 
-## Contributing
+Mở http://127.0.0.1:8000.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Tài khoản demo:
 
-## Code of Conduct
+| Email | Mật khẩu |
+| --- | --- |
+| admin@example.com | password |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Chỉ dùng tài khoản này khi chạy thử.
 
-## Security Vulnerabilities
+## Dữ liệu
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Lệnh `migrate --seed` tạo tài khoản quản trị và dữ liệu giả để chạy thử.
 
-## License
+Để dùng dữ liệu thật, tải [spotify_songs.csv](https://github.com/rfordatascience/tidytuesday/blob/master/data/2020/2020-01-21/spotify_songs.csv), đặt vào thư mục gốc của dự án rồi chạy:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan songs:import spotify_songs.csv
+```
+
+Mặc định đọc tối đa 500 dòng (đổi bằng `--limit`). Lệnh này xóa toàn bộ nghệ sĩ và bài hát hiện có trước khi nhập.
+
+Nguồn: Spotify API (thu thập bằng gói spotifyr), phát hành qua TidyTuesday ngày 21/01/2020.
+
+## Cấu trúc chính
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `routes/web.php` | Định tuyến |
+| `app/Http/Controllers` | Xử lý yêu cầu |
+| `app/Models` | Model và quan hệ |
+| `app/Console/Commands` | Lệnh nhập CSV |
+| `database` | Migration và seeder |
+| `resources/views` | Giao diện Blade |
+
+## Tác giả
+
+Vũ Quốc Hùng, 0013068, 68PM1

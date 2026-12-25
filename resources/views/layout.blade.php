@@ -10,6 +10,7 @@
     <a class="navbar-brand" href="/">Music Stats</a>
     <a class="nav-link text-white" href="{{ route('stats') }}">Thống kê</a>
     <a class="nav-link text-white" href="{{ route('compare') }}">So sánh</a>
+    @auth <a class="nav-link text-white" href="{{ route('playlists.index') }}">Playlist</a> @endauth
     @can('admin')
         <a class="nav-link text-white" href="{{ route('artists.index') }}">Nghệ sĩ</a>
         <a class="nav-link text-white" href="{{ route('albums.index') }}">Album</a>

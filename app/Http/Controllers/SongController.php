@@ -82,6 +82,9 @@ class SongController extends Controller
     {
         $count = Song::selectRaw('genre, count(*) as v')->groupBy('genre')->pluck('v', 'genre');
         $bpm = Song::selectRaw('genre, round(avg(bpm)) as v')->groupBy('genre')->pluck('v', 'genre');
-        return view('stats', compact('count', 'bpm'));
+        $energy = Song::selectRaw('year, round(avg(energy)) as v')->groupBy('year')->orderBy('year')->pluck('v', 'year');
+        $tempo = Song::selectRaw('(bpm / 20) * 20 as b, count(*) as v')->groupBy('b')->orderBy('b')->pluck('v', 'b');
+        $top = Song::with('artist')->orderByDesc('popularity')->limit(10)->get();
+        return view('stats', compact('count', 'bpm', 'energy', 'tempo', 'top'));
     }
 }

@@ -4,14 +4,13 @@ Website quản lý dữ liệu bài hát, nghệ sĩ và thống kê chỉ số 
 
 ## Chức năng
 
-- Xem danh sách bài hát, tìm theo tên, lọc theo thể loại.
+- Xem danh sách bài hát, tìm theo tên, lọc theo thể loại, album.
 - Sắp xếp theo tên, năm, BPM, energy; phân trang.
-- Thống kê số bài và BPM trung bình theo thể loại.
+- Dashboard: số bài và BPM trung bình theo thể loại, energy theo năm, phân bố BPM, 10 bài phổ biến nhất.
 - Quản trị viên thêm, sửa, xóa bài hát, nghệ sĩ và album.
 - Nhập dữ liệu từ tệp CSV bằng lệnh Artisan.
 - Đăng ký tài khoản; phân quyền quản trị viên và người dùng thường.
 - Quản lý album; lưu thêm độ phổ biến, danceability, valence.
-- Tìm theo tên; lọc theo thể loại, album; sắp xếp tăng hoặc giảm dần; phân trang.
 - Trang chi tiết bài hát với biểu đồ radar và gợi ý bài tương tự.
 - So sánh chỉ số của hai bài hát trên biểu đồ radar.
 
